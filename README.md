@@ -1,6 +1,8 @@
 # Lode Community Plugins
 
-This is the public index behind **Settings → Community plugins → Browse community** in [Lode Desktop](https://github.com/lode-notes/lode). Browse in the app to search by name, author, or description, see screenshots when provided, and install a pinned release. Each author maintains their own repository and GitHub releases. [Official Lode plugins](https://github.com/lode-notes/official-plugins) have a separate catalog.
+This is the catalog for third-party [Lode](https://github.com/lode-notes/lode) plugins. Each author publishes their plugin from their own repository.
+
+The [community catalog](catalog.json) is empty. There are no listings in **Settings → Community plugins → Browse community** yet. Lode-maintained plugins have a [separate catalog](https://github.com/lode-notes/official-plugins).
 
 ## Submit a plugin
 
