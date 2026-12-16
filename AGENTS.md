@@ -1,0 +1,7 @@
+# Maintaining the community plugin catalog
+
+- Implement plugins in their own repositories. Start from the [TypeScript starter](https://github.com/lode-notes/lode/tree/main/templates/github-plugin) and use the [development guide](https://github.com/lode-notes/lode/blob/main/templates/github-plugin/DEVELOPMENT.md) and [SDK](https://github.com/lode-notes/lode/tree/main/packages/plugin-sdk) for host contracts.
+- Use `apiVersion: 15` in new packages and updates. Use `CommunityPluginManifestV15` and `CommunityPluginModuleV15`. Declare hooks in `manifest.json` and match their IDs in the default export of `src/index.ts`. Trusted plugins also declare `app:trusted` and export `activate` from `src/webview.ts`.
+- Request only the capabilities the plugin uses. Background changes need `vault:background-write` and the grant for the operation. Test with denied grants. Declare `mobile` in `platforms` after testing the claimed Android and iPhone support.
+- Run `npm run check` and `npm test`, install the resulting package in a disposable Lode project, and report the checks and platforms you verified. See [README.md](README.md) for building and submitting a release.
+- Verify each catalog entry against its immutable GitHub Release asset. Match the ID, version, API version, publisher repository, tag, filename, and SHA-256. Preserve the plugin ID and publisher on update and check `blocked` before accepting a checksum.
