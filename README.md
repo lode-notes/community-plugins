@@ -13,12 +13,17 @@ The [community catalog](catalog.json) is empty. There are no listings in **Setti
 
 Current Lode releases use Plugin API v15. If you maintain an older plugin, publish a v15 package under the same plugin ID and publisher repository so existing installs can update. Users approve project access for the upgraded package.
 
+## Publish a release
+
+Set the first release version in `manifest.json`. For updates, increment that version and keep the plugin ID and publishing repository stable.
+
+The [current starter workflow](https://github.com/lode-notes/lode/tree/main/templates/github-plugin#publish-a-plugin) can release automatically from your plugin repository. Set the repository Actions variable `LODE_AUTO_RELEASE` to `true` and merge the ready version to `main`. GitHub Actions runs the tests, creates the `v<version>` tag, and publishes the tested `.lode-plugin` and `catalog-entry.json` assets. You can also push a matching `v<version>` tag. With an older starter, keep using tags or copy the current workflow and enable the variable.
+
 ## Submit a plugin
 
-1. Document what the plugin does, which platforms it supports, and which grants it needs. For updates, bump the package version before rebuilding.
-2. Publish your `.lode-plugin` package as an asset on a public GitHub Release in a repository you control. Keep that asset immutable. You can submit a listing even if the package's source isn't public.
-3. Open a pull request to this repository adding your generated `catalog-entry.json` object to the `plugins` array in `catalog.json`. For an update, replace your existing entry and keep the same plugin ID and repository. Include the release link and summarize changes in the PR.
-4. Maintainers check the ID, publisher, release, and checksum before merging. A listing is not an endorsement or a code audit; install and grant project access only to publishers you trust.
+1. Document what the plugin does, which platforms it supports, and which grants it needs. Link the public GitHub Release in the repository you control and keep the package asset immutable. You can submit a listing even if the package's source isn't public.
+2. Open a pull request to this repository for each new listing or update. Copy the release’s `catalog-entry.json` object into the `plugins` array in `catalog.json`. For an update, replace your existing entry with the same plugin ID and repository. Include the release link and summarize the changes.
+3. Maintainers check the ID, publisher, release, and checksum before merging. Users can refresh the catalog in Lode after the merge.
 
 The listing's `id`, `version`, and `apiVersion` must match the package manifest. The `repository`, `tag`, `asset`, and `sha256` pin its exact download. An optional `image` must be named `gallery.png`, `gallery.jpg`, `gallery.jpeg`, or `gallery.webp` and be present at the root of the release tag.
 
