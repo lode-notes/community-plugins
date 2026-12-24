@@ -13,6 +13,10 @@ The [community catalog](catalog.json) is empty. There are no listings in **Setti
 
 Current Lode releases use Plugin API v15. If you maintain an older plugin, publish a v15 package under the same plugin ID and publisher repository so existing installs can update. Users approve project access for the upgraded package.
 
+### Support multiple languages
+
+Bundle translations for the screens your plugin renders and expose a **Plugin language** setting if users need to switch languages. The starter’s [localization guide](https://github.com/lode-notes/lode/tree/main/templates/github-plugin#localize-your-plugin-interface) shows how to read that setting and provide a default language. The catalog uses the plugin title and description you publish in the manifest.
+
 ## Publish a release
 
 Set the first release version in `manifest.json`. For updates, increment that version and keep the plugin ID and publishing repository stable.
