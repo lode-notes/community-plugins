@@ -33,6 +33,18 @@ The listing's `id`, `version`, and `apiVersion` must match the package manifest.
 
 Declare tested phone support with `"mobile"` in the manifest’s `platforms` array. See the [Plugin API compatibility matrix](https://docs.lodenotes.com/settings/plugin-compatibility/) for host and platform requirements. Porting an existing plugin? See the [Obsidian migration guide](https://docs.lodenotes.com/settings/migrate-obsidian-plugin/).
 
+## Deliver in-place updates
+
+Lode checks the catalog that supplied the installed plugin. You don't need updater code, an `.exe`, a ZIP, or a separate update feed. Ask users to install through **Settings → Community plugins** so Lode knows which catalog and publisher to check.
+
+For example, to ship `1.2.4` after `1.2.3`:
+
+1. Keep the manifest `id` and GitHub `owner/repo` unchanged. Set `"version": "1.2.4"` in `manifest.json`, test, and merge to `main` with `LODE_AUTO_RELEASE=true` as described above.
+2. Open the generated `v1.2.4` release. Use its `catalog-entry.json` unchanged to replace the existing listing in a [catalog pull request](#submit-a-plugin). The workflow already calculated the SHA-256 for the `.lode-plugin`. Never replace a published asset; bump the version again for a fix.
+3. After the PR merges, test from a catalog install of `1.2.3`. Choose **Check for plugin updates** and verify the version change before choosing **Update**. Check your settings and any project access prompts. Users can also enable automatic checks; installation still requires a click.
+
+Publishing a GitHub release alone doesn’t change the reviewed catalog. Users who installed from a file can install the newer `.lode-plugin` with **Install from file**.
+
 ## Report a listing
 
 Open a GitHub issue here for broken or misleading listings. Maintainers can unlist a plugin or add an affected package checksum to `blocked`. The app applies catalog changes when it next refreshes.
