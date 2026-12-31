@@ -15,7 +15,9 @@ Current Lode releases use Plugin API v15. If you maintain an older plugin, publi
 
 ### Support multiple languages
 
-Bundle translations for the screens your plugin renders and expose a **Plugin language** setting if users need to switch languages. The starter’s [localization guide](https://github.com/lode-notes/lode/tree/main/templates/github-plugin#localize-your-plugin-interface) shows how to read that setting and provide a default language. The catalog uses the plugin title and description you publish in the manifest.
+Wrap plugin-authored UI text in `t(...)`, including labels, errors, notices, tooltips and accessibility text. In the starter, use `const t = translator(settings?.language)` and then `await notice(t('Reading list'))`. Leave user input and IDs unchanged.
+
+Keep one JSON dictionary per language **in your plugin repository**, for example `src/locales/es.json` with `{ "Reading list": "Lista de lectura" }`. Import it in `src/i18n.ts` and add its code to the **Plugin language** options in `manifest.json`. Use [Google Translate](https://translate.google.com/) for a first draft and review the result in context. The [starter’s localization guide](https://github.com/lode-notes/lode/tree/main/templates/github-plugin#localize-your-plugin-interface) shows how to bundle translations and test English fallback. The catalog uses the title and description you publish in the manifest.
 
 ## Publish a release
 
